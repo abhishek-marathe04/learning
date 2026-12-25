@@ -1,0 +1,21 @@
+{
+  "id": "maratheabhishek/text-to-sql-learning",
+  "id_no": 138062258,
+  "title": "text-to-sql-learning",
+  "code_file": "text-to-sql-learning.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "maratheabhishek/text-to-sql-frozen"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

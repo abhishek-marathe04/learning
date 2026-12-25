@@ -1,0 +1,8 @@
+# The repo's root .gitignore skips all notebooks; keep this one
+!text-to-sql-learning.ipynb
+
+# 110 MB (over GitHub's 100 MB file limit). The notebook rebuilds it in about a minute.
+train_tokenized/
+
+.venv/
+.DS_Store
