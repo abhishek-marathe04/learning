@@ -18,7 +18,7 @@
 | 6 | LoRA by hand | ✅ Done (1,081,344 trainable = 0.22%; identical to base before training; LoRA overfit 8/8 exact + stopped; peak 5.50 GB vs 10.42 GB) |
 | 7 | Real run | ✅ Done: run 1 51 → 71% (spike at step 988, momentum) · **run 2 + grad clipping 1.0: best 75.5% at step 1500**, no spike · run 2 frozen as the Stage 7 model |
 | 8 | Error analysis | ✅ Done: dev exact 51.0 → 75.5%, execution 61.5 → 81.5% · **test (1,000, once): exact 50.2 → 75.5%, execution 58.9 → 80.8%** · 30 misses read: 43% right-but-scored-wrong · top 3: quote style (eval), aggregates (model+gold), copied values (model) |
-| 9 | Library version | Next (revised 25 Dec after Stage 8): `peft` identity check · `peft` 0.5B · 8k vs 60k rows (optional) · QLoRA 1.5B · one test score per final model |
+| 9 | Library version | In progress: **step 1 ✅ `peft` = `LoRALinear` exactly** (identical logits, dev loss 0.0638) · **step 2 ✅ `peft` retrain: best 77.0% at step 1500** (run 2: 75.5%) · next · `peft` 0.5B · 8k vs 60k rows (optional) · QLoRA 1.5B · one test score per final model |
 | 10 | Write-up | Not started |
 
 ---
@@ -252,11 +252,13 @@ Predictions: 1 ❌ (quotes shrank least, not most) · 2 ✅ · 3 ❌ (weak: 19 s
 | # | Step | What it involves | Where |
 |---|---|---|---|
 | 0 | Closed-book rebuild of `LoRALinear` ✍️ | The open working-rule item. Fits here, because step 1 compares it with `peft` | anywhere |
-| 1 | `peft` = `LoRALinear`? | `LoraConfig(r=8, lora_alpha=16, target_modules=q/k/v/o, lora_dropout=0)` on a fresh Qwen. Copy **your trained A and B** (run 2, step 1500) into it → logits must be identical (or ~1e-6), dev loss 0.0638 | Mac |
-| 2 | Retrain 0.5B with `peft` | Stage 7 settings + clipping 1.0, same rows, same order, same scoring. Expect **close to 75.5%, not identical** (`peft` initialises A differently). Predict first | Mac (~45–60 min, to measure) or Kaggle |
+| 1 | `peft` = `LoRALinear`? | `LoraConfig(r=8, lora_alpha=16, target_modules=q/k/v/o, lora_dropout=0)` on a fresh Qwen. Copy **your trained A and B** (run 2, step 1500) into it → logits must be identical (or ~1e-6), dev loss 0.0638. **✅ 26 Dec, Mac (MPS): logits identical (max diff 0), trained vs base max diff 19.5, dev loss 0.0638, swapped q/k A caught (diff 4.1)** | Mac |
+| 2 | Retrain 0.5B with `peft` | Stage 7 settings + clipping 1.0, same rows, same order, same scoring. Expect **close to 75.5%, not identical** (`peft` initialises A differently). Predict first. **✅ 27 Dec, Kaggle T4 (the version after cancelled v15), 33.9 min: best dev exact 77.0% at step 1500 (run 2: 75.5%), EM by step 69.5 / 70.5 / 77.0 / 76.0 (run 2: 70.0 / 69.5 / 75.5 / 75.0). Step 1 loss identical to run 2 (0.234622, B = 0); step 1 gradient 2.33 vs 1.20 (≈ the 1.9× larger starting A); clipped 498 vs 338 steps; smoothed loss within ~0.001 of run 2. Predictions (75–80%; not step by step) both right** | Mac (~45–60 min, to measure) or Kaggle |
 | 3 | More data: 8,000 vs all 60,502 rows (optional) | Same settings, ~15,000 steps. Predict first: which groups move? Values better? Aggregates worse? | Kaggle (~2 h) |
 | 4 | QLoRA on Qwen2.5-1.5B | 4-bit base (`bitsandbytes`, CUDA only) + LoRA. Measure memory and time; same eval | Kaggle |
 | 5 | Choose on dev, test **once** per final model | Exact and execution match on the same 1,000 test rows. Final table: base · hand-built 0.5B · `peft` 0.5B · (60k) · 1.5B | Mac or Kaggle |
+
+**Running Stage 9 on the Mac:** venv `.venv` in the project folder (Python 3.12, torch 2.16.0, transformers 5.27.1, peft 0.22.0, datasets 5.2.0, accelerate 1.16.0), Jupyter kernel **Python (text-to-sql)**. No need to run the whole notebook; run these cells in order: settings · `max_length = 256` · `build_example` · Stage 5 Cell A · Stage 5 Step 1 (`collate`) · `LoRALinear` · Stage 7 Step 2 · Stage 7 Steps 3a, 3b, 5 · Stage 9 Step 1. On Kaggle, peft 0.20.0 + torchao 0.10.0 clash (ImportError when wrapping): the Step 1 cell uninstalls torchao.
 
 **Done when:** `peft` reproduces the hand-built model (step 1 exactly, step 2 roughly), and every final model has one dev score and one test score.
 
@@ -283,4 +285,4 @@ Predictions: 1 ❌ (quotes shrank least, not most) · 2 ✅ · 3 ❌ (weak: 19 s
 ## Key files
 **Frozen files** live in the private Kaggle Dataset [`maratheabhishek/text-to-sql-frozen`](https://www.kaggle.com/datasets/maratheabhishek/text-to-sql-frozen) (attached as notebook input; also in `kernel-metadata.json`) and in the local `frozen/` folder. The notebook finds them with `find_file()`.
 
-`dev_200.jsonl` · `baseline_preds_qwen05b.jsonl` · `preds_base_fp32.jsonl` + `preds_lora_run2.jsonl` (Stage 8) · `test_1000.jsonl` + `test_preds_*.jsonl` (Stage 8 step 6, once frozen) · `train_split.jsonl` · `train_clean.jsonl` (cleaned text, source of truth) · `train_tokenized/` (Stage 5 input; rebuild from `train_clean.jsonl`) · `stage-4-notes.md` · `stage-5-notes.md` · `stage-6-notes.md` · `stage-7-notes.md` · `stage-8-notes.md` · `linkedin-carousel-plan.md` · `stage7_history.json` + `lora_best.pt` (Kaggle working dir) · `text_to_sql_learning_plan.xlsx`
+`dev_200.jsonl` · `baseline_preds_qwen05b.jsonl` · `preds_base_fp32.jsonl` + `preds_lora_run2.jsonl` (Stage 8) · `test_1000.jsonl` + `test_preds_*.jsonl` (Stage 8 step 6, once frozen) · `train_split.jsonl` · `train_clean.jsonl` (cleaned text, source of truth) · `train_tokenized/` (Stage 5 input; rebuild from `train_clean.jsonl`) · `stage-4-notes.md` · `stage-5-notes.md` · `stage-6-notes.md` · `stage-7-notes.md` · `stage-8-notes.md` · `linkedin-carousel-plan.md` · `stage7_history.json` + `lora_best.pt` (Kaggle working dir) · `lora_best_peft.pt` + `stage9_history_peft.json` (Stage 9 step 2; in the dataset since 28 Dec) · `text_to_sql_learning_plan.xlsx`
