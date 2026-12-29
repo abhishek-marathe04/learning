@@ -127,7 +127,7 @@ A float doesn't have a fixed number of decimal places. It has a fixed number of 
 | 1,000 | +0.000061 | +0.5 | **+4** |
 | 60,000 | +0.0039 | +32 | +256 |
 
-Read the bf16 column: **near 1,000, bf16 cannot tell 1,000 from 1,003.** Near 1.0, it can't represent anything between 1.0 and 1.0078.
+Read the bf16 column: **near 1,000, bf16 cannot tell 1,001 from 1,000**, and 1,003 is stored as 1,004. Near 1.0, it can't represent anything between 1.0 and 1.0078.
 
 This is the key to the failure modes below: whether an addition "works" depends on how big the number you're adding to is.
 
@@ -157,7 +157,7 @@ bf16:  0 01111001 0101110
        value    1.359375 × 2⁻⁶ = 0.0212402344
 ```
 
-fp16 is wrong in the 6th significant digit; bf16 already in the 3rd. For a single weight that's harmless. The danger is in what happens when you *compute* with such numbers again and again.
+fp16 is wrong in the 5th significant digit; bf16 already in the 3rd. For a single weight that's harmless. The danger is in what happens when you *compute* with such numbers again and again.
 
 ---
 
