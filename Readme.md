@@ -23,23 +23,23 @@ A 21-slide talk aimed at software engineers who are new to AI. Covers the full s
 | File | Description |
 |------|-------------|
 | [AI_Engineering_Intro.pptx](ai_engineering/AI_Engineering_Intro.pptx) | Slide deck |
-| [AI_Engineering_Intro_Notes.md](ai_engineering/AI_Engineering_Intro_Notes.md) | Speaker notes and reference guide for all 21 slides |
+| [AI_Engineering_Intro_Notes.md](ai_engineering/notes/fundamentals/AI_Engineering_Intro_Notes.md) | Speaker notes and reference guide for all 21 slides |
 
 ### Demo: Release Notes Generator
 
 A live Streamlit app that runs a ReAct agent against a GitLab repository and generates release notes in real time. Designed for mid-talk before/after demos using sidebar toggles (Tools, Chain of Thought, Memory).
 
-See [ai_engineering/demo/README.md](ai_engineering/demo/README.md) for setup and usage.
+See [ai_engineering/projects/demo/README.md](ai_engineering/projects/demo/README.md) for setup and usage.
 
 ### ML Internals Notes
 
 | File | Description |
 |------|-------------|
-| [transformer-internals.md](ai_engineering/transformer-internals.md) | Feed-forward networks, attention, multi-head attention, and residual connections — built from first principles |
-| [backprop_ninja_notes.md](ai_engineering/backprop_ninja_notes.md) | Full forward pass of a 2-layer MLP with BatchNorm, following Karpathy's Zero to Hero series |
-| [backprop-ninja-variables.md](ai_engineering/backprop-ninja-variables.md) | Variable reference for the Makemore Part 4 backprop exercise |
-| [finetuning_lora_qlora_guide.md](ai_engineering/finetuning_lora_qlora_guide.md) | LoRA and QLoRA from first principles — math, hyperparameters, adapter merging, and a Confluence fine-tuning pipeline |
-| [ml-research-engineer-path.md](ai_engineering/ml-research-engineer-path.md) | Personal 24–30 month training path from senior SWE to ML research engineer (5–8 hrs/week, <$200 budget) |
+| [transformer-internals.md](ai_engineering/notes/fundamentals/transformer-internals.md) | Feed-forward networks, attention, multi-head attention, and residual connections — built from first principles |
+| [backprop_ninja_notes.md](ai_engineering/notes/fundamentals/backprop_ninja_notes.md) | Full forward pass of a 2-layer MLP with BatchNorm, following Karpathy's Zero to Hero series |
+| [backprop-ninja-variables.md](ai_engineering/notes/fundamentals/backprop-ninja-variables.md) | Variable reference for the Makemore Part 4 backprop exercise |
+| [finetuning_lora_qlora_guide.md](ai_engineering/notes/specializations/finetuning_lora_qlora_guide.md) | LoRA and QLoRA from first principles — math, hyperparameters, adapter merging, and a Confluence fine-tuning pipeline |
+| [ml-research-engineer-path.md](ai_engineering/notes/specializations/ml-research-engineer-path.md) | Personal 24–30 month training path from senior SWE to ML research engineer (5–8 hrs/week, <$200 budget) |
 
 ---
 
