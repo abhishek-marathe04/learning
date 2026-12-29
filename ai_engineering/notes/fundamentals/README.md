@@ -22,6 +22,13 @@ Core concepts and foundational knowledge for AI engineering.
    - Variable handling in computational graphs
    - Optimization techniques
 
+5. **number-formats-fp32-fp16-bf16-nf4.md**
+   - How floats are stored: sign, exponent (range), mantissa (precision)
+   - fp32 vs fp16 vs bf16: the four failure modes, with real PyTorch numbers
+   - Mixed precision, loss scaling, tf32 and fp8
+   - Quantized formats: int8, int4 and the full NF4 table, double quantization
+   - Measured results from the text-to-SQL QLoRA run
+
 ---
 
 ← [Back to Notes](../README.md)

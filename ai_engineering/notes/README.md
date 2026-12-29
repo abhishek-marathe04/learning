@@ -11,6 +11,7 @@ Core concepts essential for AI engineering:
 - **transformer-internals.md** - Deep dive into transformer architecture and mechanics
 - **backprop_ninja_notes.md** - Backpropagation algorithm and neural network training
 - **backprop-ninja-variables.md** - Advanced backprop concepts and variable handling
+- **number-formats-fp32-fp16-bf16-nf4.md** - fp32, fp16, bf16, int8 and NF4: range vs precision, failure modes, quantization
 
 ### [Specializations](./specializations/)
 Deep dives into specific advanced topics:
@@ -37,9 +38,9 @@ Deep dives into specific advanced topics:
 ---
 
 ## 📊 File Statistics
-- **Fundamentals**: 4 notes
+- **Fundamentals**: 5 notes
 - **Specializations**: 3 notes
-- **Total**: 8 note files
+- **Total**: 9 note files
 
 ---
 

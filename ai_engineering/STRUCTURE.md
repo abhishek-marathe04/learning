@@ -16,7 +16,8 @@ ai_engineering/
 │   │   ├── AI_Engineering_Intro_Notes.md
 │   │   ├── transformer-internals.md
 │   │   ├── backprop_ninja_notes.md
-│   │   └── backprop-ninja-variables.md
+│   │   ├── backprop-ninja-variables.md
+│   │   └── number-formats-fp32-fp16-bf16-nf4.md
 │   │
 │   └── specializations/                  Advanced topics
 │       ├── README.md
