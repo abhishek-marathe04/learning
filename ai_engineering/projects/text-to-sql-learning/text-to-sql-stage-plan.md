@@ -18,8 +18,8 @@
 | 6 | LoRA by hand | ✅ Done (1,081,344 trainable = 0.22%; identical to base before training; LoRA overfit 8/8 exact + stopped; peak 5.50 GB vs 10.42 GB) |
 | 7 | Real run | ✅ Done: run 1 51 → 71% (spike at step 988, momentum) · **run 2 + grad clipping 1.0: best 75.5% at step 1500**, no spike · run 2 frozen as the Stage 7 model |
 | 8 | Error analysis | ✅ Done: dev exact 51.0 → 75.5%, execution 61.5 → 81.5% · **test (1,000, once): exact 50.2 → 75.5%, execution 58.9 → 80.8%** · 30 misses read: 43% right-but-scored-wrong · top 3: quote style (eval), aggregates (model+gold), copied values (model) |
-| 9 | Library version | In progress: **step 1 ✅ `peft` = `LoRALinear` exactly** (identical logits, dev loss 0.0638) · **step 2 ✅ `peft` retrain: best 77.0% at step 1500** (run 2: 75.5%) · **step 4 ✅ QLoRA 1.5B: best 79.5% at step 1500** · step 3 skipped for now (29 Dec) · **step 5a ✅ dev execution match: 1.5B QLoRA 86.0% vs 0.5B 81.5%** · **step 5b ✅ TEST: 1.5B QLoRA 84.7% execution vs 0.5B LoRA 80.8% (+3.9 ±1.9)** · next: Stage 10 |
-| 10 | Write-up | Not started |
+| 9 | Library version | ✅ Done (step 3 skipped): **step 1 ✅ `peft` = `LoRALinear` exactly** (identical logits, dev loss 0.0638) · **step 2 ✅ `peft` retrain: best 77.0% at step 1500** (run 2: 75.5%) · **step 4 ✅ QLoRA 1.5B: best 79.5% at step 1500** · step 3 skipped for now (29 Dec) · **step 5a ✅ dev execution match: 1.5B QLoRA 86.0% vs 0.5B 81.5%** · **step 5b ✅ TEST: 1.5B QLoRA 84.7% execution vs 0.5B LoRA 80.8% (+3.9 ±1.9)** · next: Stage 10 |
+| 10 | Write-up | ✅ Done (30 Dec): README with results, method, limitations, surprises and reproduction |
 
 ---
 
@@ -283,6 +283,6 @@ Predictions: 1 ❌ (quotes shrank least, not most) · 2 ✅ · 3 ❌ (weak: 19 s
 ---
 
 ## Key files
-**Frozen files** live in the private Kaggle Dataset [`maratheabhishek/text-to-sql-frozen`](https://www.kaggle.com/datasets/maratheabhishek/text-to-sql-frozen) (attached as notebook input; also in `kernel-metadata.json`) and in the local `frozen/` folder. The notebook finds them with `find_file()`.
+**Frozen files** live in the public Kaggle Dataset [`maratheabhishek/text-to-sql-frozen`](https://www.kaggle.com/datasets/maratheabhishek/text-to-sql-frozen) (attached as notebook input; also in `kernel-metadata.json`) and in the local `frozen/` folder. The notebook finds them with `find_file()`.
 
 `dev_200.jsonl` · `baseline_preds_qwen05b.jsonl` · `preds_base_fp32.jsonl` + `preds_lora_run2.jsonl` (Stage 8) · `test_1000.jsonl` + `test_preds_*.jsonl` (Stage 8 step 6, once frozen) · `train_split.jsonl` · `train_clean.jsonl` (cleaned text, source of truth) · `train_tokenized/` (Stage 5 input; rebuild from `train_clean.jsonl`) · `stage-4-notes.md` · `stage-5-notes.md` · `stage-6-notes.md` · `stage-7-notes.md` · `stage-8-notes.md` · `linkedin-carousel-plan.md` · `stage7_history.json` + `lora_best.pt` (Kaggle working dir) · `lora_best_peft.pt` + `stage9_history_peft.json` (Stage 9 step 2; in the dataset since 28 Dec) · `preds_base15_fp32.jsonl` + `preds_base15_nf4.jsonl` + `lora_best_qlora15.pt` + `stage9_history_qlora15.json` + `preds_qlora15.jsonl` (Stage 9 step 4; in the dataset since 29 Dec) · `test_preds_qlora15.jsonl` (Stage 9 step 5b; in the dataset since 30 Dec) · `text_to_sql_learning_plan.xlsx`
